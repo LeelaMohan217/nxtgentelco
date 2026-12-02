@@ -16,7 +16,7 @@ export default function Pill({
   };
   return (
     <p
-      className={`inline-flex h-6 items-center rounded-lg px-1.5 text-[14px]/5 font-medium tracking-[-0.14px] ${tones[tone]} ${className}`}
+      className={`inline-flex h-6 items-center rounded-lg px-1.5 text-sm font-medium ${tones[tone]} ${className}`}
     >
       {children}
     </p>

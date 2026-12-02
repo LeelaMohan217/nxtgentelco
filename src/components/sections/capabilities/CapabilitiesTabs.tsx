@@ -20,7 +20,7 @@ export default function CapabilitiesTabs() {
             role="tab"
             aria-selected={i === active}
             onClick={() => setActive(i)}
-            className={`relative block h-10 shrink-0 cursor-pointer snap-start whitespace-nowrap rounded-full border px-4 text-left text-[15px]/5 transition-colors lg:h-[37.6px] lg:w-full lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:text-[18px]/[21.6px] ${i === active ? "border-ink bg-white text-ink" : "border-line text-slate hover:text-ink lg:text-[#b5bdc9] lg:hover:text-slate"}`}
+            className={`relative block h-11 shrink-0 cursor-pointer snap-start whitespace-nowrap rounded-full border px-4 text-left text-nav transition-colors lg:h-[38px] lg:w-full lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:text-title ${i === active ? "border-ink bg-white text-ink" : "border-line text-slate hover:text-ink"}`}
           >
             {i === active && <span className="absolute hidden lg:block -left-(--gutter) top-0 h-full w-0.5 bg-brand" />}
             {it.title}
@@ -37,7 +37,7 @@ export default function CapabilitiesTabs() {
             className="max-w-[560px]"
           />
         </div>
-        <div className="border-y border-line bg-[#f3f4f6] px-4 pb-12 pt-10 sm:px-10 md:pb-16 md:pt-16 xl:pb-24 xl:pt-[104px]">
+        <div className="border-y border-line bg-sunken px-4 pb-12 pt-10 sm:px-10 md:pb-16 md:pt-16 xl:pb-24 xl:pt-[104px]">
           <CapabilityMock index={active} />
         </div>
       </div>

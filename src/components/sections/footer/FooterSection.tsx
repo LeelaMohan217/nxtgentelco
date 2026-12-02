@@ -17,7 +17,7 @@ export default function FooterSection() {
         <div className="mx-auto w-full max-w-frame border-x border-transparent px-gutter pb-8 pt-12 sm:pt-16 xl:pb-[41px] xl:pt-[80px]">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr] lg:gap-0">
             {/* brand lockup: icon 0.9em x 1em, 0.5em gap (same ratios as the navbar) */}
-            <p className="flex h-7 items-center gap-[0.5em] font-display text-[20px]/7 font-semibold tracking-[-0.01em] text-night-ink">
+            <p className="flex h-7 items-center gap-[0.5em] font-display text-xl font-semibold text-night-ink">
               <Logo stretch className="h-[0.9em] w-[1em] shrink-0" />
               {BRAND}
             </p>

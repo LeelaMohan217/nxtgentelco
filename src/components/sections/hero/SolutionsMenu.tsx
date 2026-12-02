@@ -57,18 +57,18 @@ export default function SolutionsMenu() {
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-9 cursor-pointer items-center gap-1.5 rounded-[10px] border border-transparent pl-3 pr-2 text-[15px]/[22px] font-medium text-ink-2 transition-colors hover:bg-hover ${open ? "bg-hover" : ""}`}
+        className={`flex h-9 cursor-pointer items-center gap-1.5 rounded-control border border-transparent pl-3 pr-2 text-nav font-medium text-ink-2 transition-colors hover:bg-hover ${open ? "bg-hover" : ""}`}
       >
         {SOLUTIONS.label}
         <ChevronDown size={18} />
       </button>
 
       <div
-        className={`absolute left-0 top-[43px] z-50 w-[540px] origin-top rounded-[20px] border border-line bg-white p-2 shadow-[0_16px_48px_rgba(0,0,0,0.12)] transition duration-150 before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-[''] ${open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"}`}
+        className={`absolute left-0 top-[43px] z-50 w-[540px] origin-top rounded-[20px] border border-line bg-white p-2 shadow-pop transition duration-150 before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-[''] ${open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"}`}
       >
         <div className="grid grid-cols-[1fr_255px] gap-2">
           <div className="px-[11px] pb-2 pt-[14px]">
-            <p className="text-[12px]/[18px] font-medium text-slate">{SOLUTIONS.heading}</p>
+            <p className="text-xs font-medium text-slate">{SOLUTIONS.heading}</p>
             <ul className="-mx-2 mt-[7px]">
               {SOLUTIONS.items.map((item) => (
                 <li key={item.title}>
@@ -77,8 +77,8 @@ export default function SolutionsMenu() {
                     onClick={() => setOpen(false)}
                     className={`${ROW} block p-2`}
                   >
-                    <span className="block text-[14px]/5 tracking-[-0.07px] text-ink">{item.title}</span>
-                    <span className="mt-0.5 block truncate text-[14px]/5 font-normal tracking-[-0.07px] text-slate">
+                    <span className="block text-sm text-ink">{item.title}</span>
+                    <span className="mt-0.5 block truncate text-sm font-normal text-slate">
                       {item.description}
                     </span>
                     <HoverArrow />
@@ -88,14 +88,14 @@ export default function SolutionsMenu() {
             </ul>
           </div>
           <div className="rounded-2xl bg-gray px-[9px] pb-3 pt-[14px]">
-            <p className="px-2.5 text-[12px]/[18px] font-medium text-slate">{SOLUTIONS.aside.heading}</p>
+            <p className="px-2.5 text-xs font-medium text-slate">{SOLUTIONS.aside.heading}</p>
             <ul className="mt-[5px] flex flex-col gap-0.5">
               {SOLUTIONS.aside.links.map((l) => (
                 <li key={l.label}>
                   <Link
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className={`${ROW} block px-2.5 py-1.5 text-[14px]/5 tracking-[-0.07px] text-ink-2`}
+                    className={`${ROW} block px-2.5 py-1.5 text-sm text-ink-2`}
                   >
                     {l.label}
                     <HoverArrow centered />

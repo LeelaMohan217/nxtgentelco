@@ -13,7 +13,7 @@ export default function SolutionsSection() {
   return (
     <section id="solutions" className="bg-white">
       <Frame>
-        <div className="px-gutter pb-8 pt-14 md:pb-12 md:pt-20 xl:pt-[100px]">
+        <div className="px-gutter pb-section-gap pt-section">
           <Pill>{SOLUTIONS_SECTION.eyebrow}</Pill>
           <TwoToneHeading
             className="mt-4 max-w-[760px]"

@@ -12,13 +12,13 @@ export default function OrbitCard() {
     <div className="relative aspect-square w-full max-w-[300px]">
       <span className="absolute inset-0 rounded-full border border-line/70" />
       <span className="absolute inset-[16%] rounded-full border border-line" />
-      <span className="absolute left-1/2 top-1/2 flex h-[37%] w-[37%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
+      <span className="absolute left-1/2 top-1/2 flex h-[37%] w-[37%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-card">
         <Radio className="h-[30%] w-[30%] text-ink" strokeWidth={1.5} />
       </span>
       {CHIPS.map((c) => (
         <span
           key={c.t}
-          className={`absolute rounded-lg border px-2.5 py-1 text-[12px]/5 sm:px-3 sm:text-[13px]/5 ${c.c} ${c.p}`}
+          className={`absolute rounded-lg border px-2.5 py-1 text-xs/5 sm:px-3 sm:text-caption/5 ${c.c} ${c.p}`}
         >
           {c.t}
         </span>

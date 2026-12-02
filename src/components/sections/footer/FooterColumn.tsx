@@ -4,7 +4,7 @@ type Link = { label: string; href: string };
 export default function FooterColumn({ title, links }: { title: string; links: Link[] }) {
   return (
     <div>
-      <h3 className="flex h-7 items-center text-[14px]/5 font-medium tracking-[-0.07px] text-slate-2">
+      <h3 className="flex h-7 items-center text-sm font-medium text-night-muted">
         {title}
       </h3>
       <ul className="mt-1 flex flex-col md:gap-2">
@@ -12,7 +12,7 @@ export default function FooterColumn({ title, links }: { title: string; links: L
           <li key={l.label}>
             <a
               href={l.href}
-              className="flex h-10 items-center md:block md:h-5 text-[14px]/5 font-normal tracking-[-0.07px] text-[#b5bdc9] transition-colors hover:text-white"
+              className="flex h-11 items-center text-sm font-normal text-night-soft transition-colors hover:text-white md:block md:h-5"
             >
               {l.label}
             </a>

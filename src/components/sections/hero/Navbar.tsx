@@ -10,10 +10,10 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
       <nav className="mx-auto flex h-[67px] w-full max-w-frame items-center border-x border-transparent px-gutter">
         {/* Same lockup as the footer, sized in em so the ratios hold: icon 0.9em tall x 1em wide,
-            0.5em gap, -0.01em tracking. Same 20px size as the footer. */}
+            0.5em gap. Same 20px size as the footer. */}
         <Link
           href="/"
-          className="flex h-10 shrink-0 items-center gap-[0.5em] font-display text-[20px] font-semibold tracking-[-0.01em] text-ink"
+          className="flex h-11 shrink-0 items-center gap-[0.5em] font-display text-xl font-semibold text-ink"
         >
           <Logo stretch className="h-[0.9em] w-[1em] shrink-0" />
           <span>{BRAND}</span>
@@ -24,7 +24,7 @@ export default function Navbar() {
             <li key={l.href}>
               <Link
                 href={l.href}
-                className="flex h-9 items-center rounded-[10px] border border-transparent px-3 text-[15px]/[22px] font-medium text-ink-2 transition-colors hover:bg-hover"
+                className="flex h-9 items-center rounded-control border border-transparent px-3 text-nav font-medium text-ink-2 transition-colors hover:bg-hover"
               >
                 {l.label}
               </Link>

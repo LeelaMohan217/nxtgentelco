@@ -12,7 +12,7 @@ function Row({ hidden }: { hidden?: boolean }) {
       {GLYPHS.map((g) => (
         <div
           key={g}
-          className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-night-line bg-gradient-to-b from-[#1f1f22] to-[#171719] font-mono text-[12px] font-medium text-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_rgba(0,0,0,0.4)] sm:size-20 sm:text-[14px] xl:size-24 xl:rounded-[20px] xl:text-[15px]"
+          className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-night-line bg-gradient-to-b from-[#1f1f22] to-[#171719] font-mono text-xs font-medium text-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_rgba(0,0,0,0.4)] sm:size-20 sm:text-sm xl:size-24 xl:rounded-[20px] xl:text-nav"
         >
           {g}
         </div>

@@ -9,11 +9,11 @@ type ButtonProps = {
   className?: string;
 };
 
-// Measured from attio.com: 36px tall, 10px radius, 14px/20px, -0.07px tracking
+// 44px tall on touch screens (tap-target minimum), 36px from md up; control radius; text-sm.
 const variants = {
-  primary: "bg-btn border-btn-line text-[#f3f4f6] hover:bg-black",
-  outline: "bg-white border-[#cad0d9] text-ink-2 hover:bg-gray",
-  night: "bg-night border-night-line text-[#edeff3] hover:bg-night-line",
+  primary: "bg-btn border-btn-line text-night-ink hover:bg-black",
+  outline: "bg-white border-line-strong text-ink-2 hover:bg-gray",
+  night: "bg-night border-night-line text-night-ink hover:bg-night-line",
   light: "bg-white border-white text-ink-2 hover:bg-white/90",
 };
 
@@ -26,7 +26,7 @@ export default function Button({
   return (
     <Link
       href={href}
-      className={`inline-flex h-10 items-center md:h-9 justify-center gap-1.5 rounded-[10px] border px-3 text-[14px]/5 font-medium tracking-[-0.07px] transition-colors ${variants[variant]} ${className}`}
+      className={`inline-flex h-11 items-center justify-center gap-1.5 rounded-control border px-3 text-sm font-medium transition-colors md:h-9 ${variants[variant]} ${className}`}
     >
       {children}
     </Link>

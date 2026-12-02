@@ -7,9 +7,9 @@ export default function CellText({ text, splitAt }: { text: string; splitAt: str
   const description = rest.charAt(0).toUpperCase() + rest.slice(1);
   return (
     <div>
-      <p className="text-[18px]/[22px] tracking-[-0.18px] text-ink">{title}</p>
+      <p className="text-title text-ink">{title}</p>
       {description && (
-        <p className="mt-1 max-w-[440px] text-[16px]/[22px] tracking-[-0.16px] text-[#8f99a8]">
+        <p className="mt-1 max-w-[440px] text-body text-slate">
           {description}
         </p>
       )}

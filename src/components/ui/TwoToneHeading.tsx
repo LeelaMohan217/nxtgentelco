@@ -11,10 +11,10 @@ type Props = {
   className?: string;
 };
 
-// lg = section heading 40/44/-0.4 · md = card/panel heading 24/27.6/-0.24 (measured from attio.com)
+// lg = section heading (text-h2, 28->40px) · md = panel heading (text-h3, 20->24px)
 const sizes = {
   lg: "text-h2",
-  md: "text-[20px]/6 tracking-[-0.2px] sm:text-[24px]/[27.6px] sm:tracking-[-0.24px]",
+  md: "text-h3",
 };
 
 export default function TwoToneHeading({
@@ -26,10 +26,11 @@ export default function TwoToneHeading({
   className = "",
 }: Props) {
   const leadColor = tone === "night" ? "text-night-ink" : "text-ink";
+  const restColor = tone === "night" ? "text-night-muted" : "text-slate";
   return (
     <Tag className={`font-display font-medium ${sizes[size]} ${className}`}>
       <span className={leadColor}>{lead}</span>
-      {rest ? <> <span className="text-slate">{rest}</span></> : null}
+      {rest ? <> <span className={restColor}>{rest}</span></> : null}
     </Tag>
   );
 }

@@ -9,10 +9,10 @@ export default function CapabilitiesSection() {
   return (
     <section id="capabilities" className="bg-gray">
       <Frame>
-        <div className="px-gutter pb-10 pt-16 md:pb-14 md:pt-24 xl:pb-[81px] xl:pt-[150px]">
+        <div className="px-gutter pb-section-gap pt-section">
           <Pill>{eyebrow}</Pill>
           <TwoToneHeading
-            className="mt-5 xl:mt-[26px] max-w-[896px]"
+            className="mt-4 max-w-[896px]"
             lead={CAPABILITIES.title}
             rest={CAPABILITIES.description}
           />

@@ -13,7 +13,7 @@ export default function AboutSection() {
   return (
     <section id="about" className="bg-gray">
       <Frame className="bg-gray">
-        <div className="px-gutter pb-8 pt-14 md:pb-12 md:pt-20 xl:pt-[100px]">
+        <div className="px-gutter pb-section-gap pt-section">
           <Pill>{eyebrow}</Pill>
           <TwoToneHeading lead={ABOUT.title} className="mt-4 max-w-[760px]" />
         </div>

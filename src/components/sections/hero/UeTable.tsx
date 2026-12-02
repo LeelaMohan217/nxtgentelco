@@ -10,10 +10,10 @@ const COLS = ["UE", "Session", "Interface", "Status"];
 
 export default function UeTable() {
   return (
-    <div className="mt-5 text-[12px]/4">
-      <p className="mb-2 text-[12px] text-slate">Simulated UEs</p>
+    <div className="mt-5 text-xs/4">
+      <p className="mb-2 text-xs text-slate">Simulated UEs</p>
       <div className="overflow-x-auto"><div className="min-w-[380px]">
-      <div className="grid grid-cols-4 border-b border-line pb-1.5 text-[11px] text-slate">
+      <div className="grid grid-cols-4 border-b border-line pb-1.5 text-2xs text-slate">
         {COLS.map((c) => <span key={c}>{c}</span>)}
       </div>
       {ROWS.map(([ue, s, i, st]) => (

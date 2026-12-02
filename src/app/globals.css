@@ -1,19 +1,30 @@
 @import "tailwindcss";
 
-/* Design tokens — measured from the live attio.com (scripts/probe-attio.mjs) */
+/* ============================================================================
+   Design tokens. Start from attio.com's measurements (scripts/probe-attio.mjs),
+   then normalised into one scale. Components use these names, not raw values.
+   ========================================================================== */
 @theme {
-  --color-ink: #1c1d1f;
-  --color-ink-2: #2e3238;
-  --color-slate: #6f7988;
-  --color-slate-2: #505967;
-  --color-line: #e4e7ec;
-  --color-line-strong: #d3d8df;
-  --color-gray: #fafafb;
-  --color-hover: #f1f2f4;
-  --color-night: #101010;
-  --color-night-line: #2e3238;
-  --color-night-ink: #fafafb;
-  --color-night-text: #e4e7ec;
+  /* ---- Colour ---------------------------------------------------------- */
+  --color-ink: #1c1d1f; /* primary text */
+  --color-ink-2: #2e3238; /* nav links, button labels */
+  /* secondary text: 4.95:1 on --color-gray, 5.2:1 on white (WCAG AA). Was #6f7988 (4.2:1). */
+  --color-slate: #646e7d;
+  --color-slate-2: #505967; /* stronger secondary text, pill labels on light */
+  --color-line: #e4e7ec; /* dividers, card borders */
+  --color-line-soft: #edeff3; /* hairline borders on white chips */
+  --color-line-strong: #cad0d9; /* outline-button / input borders */
+  --color-gray: #fafafb; /* light section background */
+  --color-sunken: #f4f5f7; /* recessed panels (app window, mock stage) */
+  --color-hover: #f1f2f4; /* hover fill on light */
+
+  --color-night: #101010; /* dark section background */
+  --color-night-line: #2e3238; /* dividers on dark */
+  --color-night-ink: #fafafb; /* primary text on dark */
+  --color-night-text: #e4e7ec; /* body text on dark */
+  --color-night-soft: #b5bdc9; /* links on dark (10:1) */
+  --color-night-muted: #8b95a3; /* secondary text on dark: 6.3:1 (slate is only 3.6:1 there) */
+
   --color-btn: #202124;
   --color-btn-line: #505967;
   --color-pill: #e8f0ff;
@@ -22,8 +33,50 @@
   --color-pill-night-text: #c8dcff;
   --color-brand: #276def;
 
+  /* ---- Type ------------------------------------------------------------
+     One step per role. Each step carries its own line height and tracking,
+     so components never add tracking-[...] by hand.                        */
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-display: clamp(36px, 5.2vw + 12px, 64px); /* hero h1 */
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.02em;
+  --text-h2: clamp(28px, 2.4vw + 14px, 40px); /* section headings */
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: clamp(20px, 0.8vw + 16px, 24px); /* panel / card headings */
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.01em;
+  --text-stat: 32px; /* big numbers */
+  --text-stat--line-height: 40px;
+  --text-stat--letter-spacing: -0.02em;
+  --text-title: 18px; /* item titles (cards, cells, tabs) */
+  --text-title--line-height: 22px;
+  --text-title--letter-spacing: -0.01em;
+  --text-body: 16px; /* paragraphs, descriptions */
+  --text-body--line-height: 22px;
+  --text-body--letter-spacing: -0.01em;
+  --text-nav: 15px; /* top navigation, tab chips */
+  --text-nav--line-height: 22px;
+  --text-nav--letter-spacing: -0.005em;
+  --text-sm: 14px; /* buttons, labels, pills, links, table cells */
+  --text-sm--line-height: 20px;
+  --text-sm--letter-spacing: -0.005em;
+  --text-caption: 13px; /* eyebrow chip, mono tags */
+  --text-caption--line-height: 18px;
+  --text-caption--letter-spacing: -0.005em;
+  --text-xs: 12px; /* small labels, legal */
+  --text-xs--line-height: 18px;
+  --text-xs--letter-spacing: 0em;
+  --text-2xs: 11px; /* only inside the miniature app mock-ups */
+  --text-2xs--line-height: 14px;
+  --text-2xs--letter-spacing: 0em;
+
+  /* ---- Shape & depth --------------------------------------------------- */
+  --radius-control: 10px; /* buttons, nav items */
+  --shadow-card: 0 8px 32px rgb(0 0 0 / 0.08); /* floating cards, mock windows */
+  --shadow-pop: 0 16px 48px rgb(0 0 0 / 0.12); /* dropdowns, menus */
 
   /* full-width layout: the page frame spans the whole viewport (was a centred 1352px column) */
   --container-frame: 100%;
@@ -34,12 +87,14 @@
   font-variation-settings: "opsz" 32;
 }
 
-/* ---- Responsive building blocks (fluid between phone and desktop) ---- */
-
-/* Side padding of page content: 20px on phones -> 36px on laptops -> grows past 1440px
-   (~60px at 1920, ~92px at 2560). Navbar, sections and footer all use it so every edge lines up. */
+/* ---- Layout rhythm (fluid between phone and desktop) ---------------------- */
 :root {
+  /* Side padding: 20px phones -> 36px laptops -> grows past 1440px (~60px at 1920). */
   --gutter: max(clamp(20px, 3.2vw + 10px, 36px), 5vw - 36px);
+  /* Space above every section's heading block: 56px phones -> 104px desktop. */
+  --section-y: clamp(56px, 4.5vw + 38px, 104px);
+  /* Space between a heading block and the content under it: 32px -> 56px. */
+  --section-gap: clamp(32px, 2.5vw + 22px, 56px);
 }
 @utility px-gutter {
   padding-inline: var(--gutter);
@@ -47,17 +102,14 @@
 @utility pl-gutter {
   padding-left: var(--gutter);
 }
-
-/* Heading scale: hero H1 64px, section H2 40px on desktop; shrinks smoothly on small screens */
-@utility text-display {
-  font-size: clamp(36px, 5.2vw + 12px, 64px);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+@utility pt-section {
+  padding-top: var(--section-y);
 }
-@utility text-h2 {
-  font-size: clamp(28px, 2.4vw + 14px, 40px);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+@utility pb-section {
+  padding-bottom: var(--section-y);
+}
+@utility pb-section-gap {
+  padding-bottom: var(--section-gap);
 }
 
 html {
@@ -77,5 +129,11 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-weight: 500;
-  letter-spacing: -0.16px;
+  letter-spacing: -0.01em;
+}
+
+/* One visible focus style for keyboard users, everywhere (mouse clicks don't show it). */
+:where(a, button, [role="tab"], [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
 }

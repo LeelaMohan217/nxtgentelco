@@ -41,24 +41,24 @@ export default function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((o) => !o)}
-        className="-mr-2 flex size-11 items-center justify-center rounded-[10px] text-ink hover:bg-hover"
+        className="-mr-2 flex size-11 items-center justify-center rounded-control text-ink hover:bg-hover"
       >
         {open ? <X size={22} /> : <Menu size={22} />}
       </button>
       {open && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-67px)] overflow-y-auto border-b border-line bg-white shadow-[0_16px_32px_rgba(0,0,0,0.08)]"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-67px)] overflow-y-auto border-b border-line bg-white shadow-pop"
         >
           {/* rows keep a 12px hover inset; -mx-3 puts their text on the page gutter */}
           <div className="mx-auto w-full max-w-frame border-x border-transparent px-gutter pb-6 pt-3">
-          <p className="pb-1 pt-2 text-[12px]/[18px] font-medium text-slate">{SOLUTIONS.label}</p>
+          <p className="pb-1 pt-2 text-xs font-medium text-slate">{SOLUTIONS.label}</p>
           <ul className="-mx-3">
             {SOLUTIONS.items.map((item) => (
               <li key={item.title}>
                 <Link href={item.href} onClick={close} className="block rounded-xl px-3 py-2.5 hover:bg-hover">
-                  <span className="block text-[15px]/5 text-ink">{item.title}</span>
-                  <span className="block text-[14px]/5 font-normal text-slate">{item.description}</span>
+                  <span className="block text-nav text-ink">{item.title}</span>
+                  <span className="block text-sm font-normal text-slate">{item.description}</span>
                 </Link>
               </li>
             ))}
@@ -69,7 +69,7 @@ export default function MobileNav() {
                 <Link
                   href={l.href}
                   onClick={close}
-                  className="flex min-h-12 items-center rounded-xl px-3 text-[18px] font-medium text-ink hover:bg-hover"
+                  className="flex min-h-12 items-center rounded-xl px-3 text-title font-medium text-ink hover:bg-hover"
                 >
                   {l.label}
                 </Link>
