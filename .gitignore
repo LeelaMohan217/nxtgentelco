@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local working files: reference screenshots, measurement probes, agent notes
+/scripts/
+/AGENT_BRIEFING.md

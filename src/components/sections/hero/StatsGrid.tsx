@@ -1,0 +1,22 @@
+import Frame from "@/components/ui/Frame";
+import { STATS } from "@/constants/content";
+
+export default function StatsGrid() {
+  return (
+    <section className="border-y border-line bg-gray">
+      <Frame>
+        <div className="grid grid-cols-2 lg:grid-cols-4">
+          {STATS.map((s, i) => (
+            <div
+              key={s.label}
+              className={`flex h-[120px] flex-col items-center justify-center ${i > 0 ? "lg:border-l lg:border-line" : ""}`}
+            >
+              <p className="font-display text-[32px]/10 font-semibold tracking-[-0.64px] text-ink">{s.value}</p>
+              <p className="text-[14px]/5 text-slate">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </Frame>
+    </section>
+  );
+}
