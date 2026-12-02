@@ -1,3 +1,4 @@
+import { reveal } from "@/components/motion/reveal";
 import Button from "@/components/ui/Button";
 import Frame from "@/components/ui/Frame";
 import Pill from "@/components/ui/Pill";
@@ -13,7 +14,7 @@ export default function SolutionsSection() {
   return (
     <section id="solutions" className="bg-white">
       <Frame>
-        <div className="px-gutter pb-section-gap pt-section">
+        <div {...reveal()} className="px-gutter pb-section-gap pt-section">
           <Pill>{SOLUTIONS_SECTION.eyebrow}</Pill>
           <TwoToneHeading
             className="mt-4 max-w-[760px]"
@@ -27,8 +28,8 @@ export default function SolutionsSection() {
           </div>
         </div>
         <div className="grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-4">
-          {SOLUTIONS.items.map((item) => (
-            <SolutionCard key={item.title} {...item} />
+          {SOLUTIONS.items.map((item, i) => (
+            <SolutionCard key={item.title} {...item} {...reveal(i)} />
           ))}
         </div>
         <div className="h-10 border-t border-line" style={{ backgroundImage: hatch }} />

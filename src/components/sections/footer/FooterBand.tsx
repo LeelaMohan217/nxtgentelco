@@ -1,10 +1,11 @@
+import { reveal } from "@/components/motion/reveal";
 import Button from "@/components/ui/Button";
 import TwoToneHeading from "@/components/ui/TwoToneHeading";
 import { BRAND, FOOTER, HERO } from "@/constants/content";
 
 export default function FooterBand() {
   return (
-    <div className="flex min-h-[300px] flex-col items-center justify-center px-gutter py-16 text-center sm:py-20 xl:h-[417px] xl:py-0">
+    <div {...reveal()} className="flex min-h-[300px] flex-col items-center justify-center px-gutter py-16 text-center sm:py-20 xl:h-[417px] xl:py-0">
       <TwoToneHeading
         tone="night"
         lead={BRAND}

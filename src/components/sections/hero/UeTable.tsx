@@ -16,11 +16,16 @@ export default function UeTable() {
       <div className="grid grid-cols-4 border-b border-line pb-1.5 text-2xs text-slate">
         {COLS.map((c) => <span key={c}>{c}</span>)}
       </div>
-      {ROWS.map(([ue, s, i, st]) => (
+      {ROWS.map(([ue, s, i, st], n) => (
         <div key={ue} className="grid h-8 grid-cols-4 items-center border-b border-line text-ink">
           <span>{ue}</span><span>{s}</span><span>{i}</span>
           <span className="flex items-center gap-1.5">
-            <i className={`size-1.5 rounded-full ${st === "Active" ? "bg-[#12b76a]" : "bg-[#c9ced6]"}`} />{st}
+            {/* Active dots send out a soft ring now and then, out of step, so the table feels live */}
+            <i
+              className={`size-1.5 rounded-full ${st === "Active" ? "bg-[#12b76a] text-[#12b76a] motion-safe:animate-pulse-dot" : "bg-[#c9ced6]"}`}
+              style={st === "Active" ? { animationDelay: `${n * 0.55}s` } : undefined}
+            />
+            {st}
           </span>
         </div>
       ))}

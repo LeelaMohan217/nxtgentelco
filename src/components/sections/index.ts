@@ -10,11 +10,13 @@ import SolutionsSection from "./solutions/SolutionsSection";
 import TestimonialsSection from "./testimonials/TestimonialsSection";
 
 // Order = page order. Keys double as /preview/<key> routes.
-// Backgrounds alternate: hero/stats · white · gray · white · gray · night · gray · white · gray · night.
+// Backgrounds alternate: hero/stats · gray (about) · white band (audience) · white · gray · night ·
+// gray · white · gray · night. The audience strip sits after About ("who we are" -> "who it's for"),
+// not under the stats, so the two bordered-cell grids are never stacked.
 export const SECTIONS = {
   hero: HeroSection,
-  audience: AudienceStrip,
   about: AboutSection,
+  audience: AudienceStrip,
   howItWorks: HowItWorksSection,
   capabilities: CapabilitiesSection,
   cta: CtaSection,

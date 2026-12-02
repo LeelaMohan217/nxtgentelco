@@ -125,7 +125,9 @@ export const SOLUTIONS_SECTION = {
 // "Built for" strip under the stats. Audience types, not customer names: swap in a
 // real logo strip once there are customers who've agreed to be listed.
 export const AUDIENCE = {
-  label: "Built for teams that build and test mobile networks",
+  // label cell, two-tone: dark lead + grey rest
+  lead: "Built for teams",
+  rest: "that build and test mobile networks",
   items: [
     { icon: "radio-tower", label: "Mobile network operators" },
     { icon: "server", label: "Network equipment vendors" },
@@ -145,14 +147,14 @@ export const HOW_IT_WORKS = {
       title: "Describe your network",
       description:
         "Pick the core, the interfaces (N1–N4) and the protocol stack (NAS, NGAP, PFCP, GTP-U) in a single config file.",
-      detail: '"core": "5G-SA"',
+      detail: "One config file",
     },
     {
       icon: "activity",
       title: "Run it at real scale",
       description:
         "Spawn thousands of virtual UEs with realistic signalling flows and push data-plane traffic at wire speed.",
-      detail: "10K+ UEs · 40 Gbps",
+      detail: "10K+ UEs · 40Gbps",
     },
     {
       icon: "git-branch",

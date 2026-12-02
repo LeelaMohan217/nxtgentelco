@@ -1,3 +1,4 @@
+import { reveal } from "@/components/motion/reveal";
 import Frame from "@/components/ui/Frame";
 import Pill from "@/components/ui/Pill";
 import TwoToneHeading from "@/components/ui/TwoToneHeading";
@@ -9,7 +10,7 @@ export default function CapabilitiesSection() {
   return (
     <section id="capabilities" className="bg-gray">
       <Frame>
-        <div className="px-gutter pb-section-gap pt-section">
+        <div {...reveal()} className="px-gutter pb-section-gap pt-section">
           <Pill>{eyebrow}</Pill>
           <TwoToneHeading
             className="mt-4 max-w-[896px]"
@@ -17,7 +18,9 @@ export default function CapabilitiesSection() {
             rest={CAPABILITIES.description}
           />
         </div>
-        <CapabilitiesTabs />
+        <div {...reveal()}>
+          <CapabilitiesTabs />
+        </div>
       </Frame>
     </section>
   );

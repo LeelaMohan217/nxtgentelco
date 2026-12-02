@@ -1,3 +1,4 @@
+import { reveal } from "@/components/motion/reveal";
 import { Activity, FileCode, GitBranch, type LucideIcon } from "lucide-react";
 import Frame from "@/components/ui/Frame";
 import Pill from "@/components/ui/Pill";
@@ -14,7 +15,7 @@ export default function HowItWorksSection() {
   return (
     <section id="how-it-works" className="bg-white">
       <Frame>
-        <div className="px-gutter pb-section-gap pt-section">
+        <div {...reveal()} className="px-gutter pb-section-gap pt-section">
           <Pill>{HOW_IT_WORKS.eyebrow}</Pill>
           <TwoToneHeading className="mt-4 max-w-[760px]" lead={HOW_IT_WORKS.lead} rest={HOW_IT_WORKS.rest} />
         </div>
@@ -24,25 +25,18 @@ export default function HowItWorksSection() {
             return (
               <li
                 key={step.title}
+                {...reveal(i)}
                 className="flex flex-col border-b border-line px-gutter py-8 last:border-b-0 md:border-b-0 md:border-r md:py-10 md:last:border-r-0 xl:py-12"
               >
-                <div className="flex items-center justify-between">
-                  <span className="flex size-10 items-center justify-center rounded-control border border-line bg-gray text-ink">
-                    <Icon size={18} strokeWidth={1.75} aria-hidden />
-                  </span>
-                  <span className="font-mono text-caption text-slate" aria-hidden>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="mt-6 text-title text-ink">
-                  <span className="sr-only">Step {i + 1}: </span>
-                  {step.title}
-                </h3>
-                <p className="mb-6 mt-1 max-w-[420px] text-body text-slate">{step.description}</p>
-                {/* mt-auto pins the chips to one baseline across the three columns */}
-                <p className="mt-auto self-start rounded-md bg-hover px-2 py-1 font-mono text-xs text-slate-2">
-                  {step.detail}
+                {/* step label: inline icon + text, same treatment as the "Built for" strip */}
+                <p className="flex items-center gap-2 text-sm font-medium text-slate">
+                  <Icon size={16} strokeWidth={1.75} aria-hidden className="shrink-0" />
+                  Step {i + 1}
                 </p>
+                <h3 className="mt-3 text-title text-ink">{step.title}</h3>
+                <p className="mb-6 mt-1 max-w-[420px] text-body text-slate">{step.description}</p>
+                {/* the site's standard pill; mt-auto lines the pills up across the three columns */}
+                <Pill className="mt-auto self-start">{step.detail}</Pill>
               </li>
             );
           })}

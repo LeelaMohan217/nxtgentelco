@@ -26,7 +26,7 @@ export default function Button({
   return (
     <Link
       href={href}
-      className={`inline-flex h-11 items-center justify-center gap-1.5 rounded-control border px-3 text-sm font-medium transition-colors md:h-9 ${variants[variant]} ${className}`}
+      className={`inline-flex h-11 items-center justify-center gap-1.5 rounded-control border px-3 text-sm font-medium transition-[color,background-color,border-color,scale] duration-(--duration-fast) ease-out active:scale-[0.98] md:h-9 ${variants[variant]} ${className}`}
     >
       {children}
     </Link>

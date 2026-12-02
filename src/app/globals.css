@@ -73,6 +73,36 @@
   --text-2xs--line-height: 14px;
   --text-2xs--letter-spacing: 0em;
 
+  /* ---- Motion ------------------------------------------------------------
+     One easing, three durations. Movement is small (4–8px) and only opacity/
+     transform animate, so it stays cheap and calm.                          */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --animate-fade-in: fade-in 250ms var(--ease-out) both;
+  --animate-rise: rise 500ms var(--ease-out) both;
+  --animate-pulse-dot: pulse-dot 2.4s var(--ease-out) infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes pulse-dot {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 5px transparent;
+    }
+  }
+
   /* ---- Shape & depth --------------------------------------------------- */
   --radius-control: 10px; /* buttons, nav items */
   --shadow-card: 0 8px 32px rgb(0 0 0 / 0.08); /* floating cards, mock windows */
@@ -130,6 +160,63 @@ body {
   font-family: var(--font-sans);
   font-weight: 500;
   letter-spacing: -0.01em;
+}
+
+/* ---- Motion ----------------------------------------------------------------- */
+:root {
+  --duration-fast: 150ms; /* hovers, presses */
+  --duration-base: 250ms; /* swaps, disclosures */
+  --duration-slow: 500ms; /* reveals, entrances */
+}
+
+/* Scroll reveal. Elements marked data-reveal fade up 8px the first time they enter the
+   viewport. Hidden only once RevealObserver has added .reveal-ready to <html>, so the page
+   is fully visible without JavaScript; stagger with --reveal-delay (see components/motion/reveal.ts).
+   It's an animation, not a transition, so it never overrides an element's own hover transitions. */
+html.reveal-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+}
+html.reveal-ready [data-reveal].reveal-animate {
+  animation: var(--animate-rise);
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* FAQ answers open with a height + fade transition where the browser supports it
+   (progressive enhancement; elsewhere they simply open). */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      height var(--duration-base) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out),
+      content-visibility var(--duration-base) allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+/* People who ask their OS for less motion get none: no reveals, entrances, pulses
+   or smooth scrolling. Content is simply there. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after,
+  ::details-content {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
 }
 
 /* One visible focus style for keyboard users, everywhere (mouse clicks don't show it). */
