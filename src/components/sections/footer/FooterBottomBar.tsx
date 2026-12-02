@@ -12,18 +12,29 @@ function LinkedIn({ size = 16 }: { size?: number }) {
   );
 }
 
+// Social icons left (16px, 32px pitch), copyright + legal right, all 12px #505967 (attio.com)
 export default function FooterBottomBar() {
   const mail = FOOTER.columns.flatMap((c) => c.links).find((l) => l.href.startsWith("mailto:"));
-  const cls = "text-slate transition-colors hover:text-white";
+  const muted = "text-slate-2 transition-colors hover:text-night-ink";
   return (
-    <div className="flex h-[64px] items-center justify-between border-t border-night-line px-[57px] text-[12px]/[18px] font-normal text-slate">
-      <p>{FOOTER.copyright}</p>
-      <div className="flex items-center gap-6">
+    <div className="mt-[121px] flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="flex items-center gap-4 px-0.5">
+        <a href="https://www.linkedin.com/in/vinod-kumar-508b8618b" aria-label="LinkedIn" className={muted}>
+          <LinkedIn />
+        </a>
+        {mail ? (
+          <a href={mail.href} aria-label="Email" className={muted}>
+            <Mail size={16} />
+          </a>
+        ) : null}
+      </div>
+      <div className="flex flex-wrap items-center text-[12px]/[18px] font-normal text-slate-2">
+        <p className="mr-2">{FOOTER.copyright}</p>
         {FOOTER.legal.map((l) => (
-          <a key={l.label} href={l.href} className={cls}>{l.label}</a>
+          <a key={l.label} href={l.href} className={`px-3 py-1 ${muted}`}>
+            {l.label}
+          </a>
         ))}
-        <a href="https://www.linkedin.com/in/vinod-kumar-508b8618b" aria-label="LinkedIn" className={cls}><LinkedIn /></a>
-        {mail ? <a href={mail.href} aria-label="Email" className={cls}><Mail size={16} /></a> : null}
       </div>
     </div>
   );

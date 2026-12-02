@@ -1,23 +1,18 @@
 type Link = { label: string; href: string };
 
-export default function FooterColumn({
-  title,
-  links,
-}: {
-  title: string;
-  links: Link[];
-}) {
+// Heading box 28px, links 20px high on a 28px pitch (measured from attio.com).
+export default function FooterColumn({ title, links }: { title: string; links: Link[] }) {
   return (
-    <div className="w-[225px]">
-      <h3 className="py-1 text-[14px]/5 font-medium tracking-[-0.07px] text-slate">
+    <div>
+      <h3 className="flex h-7 items-center text-[14px]/5 font-medium tracking-[-0.07px] text-slate-2">
         {title}
       </h3>
-      <ul>
+      <ul className="mt-1 flex flex-col gap-2">
         {links.map((l) => (
           <li key={l.label}>
             <a
               href={l.href}
-              className="block py-1 text-[14px]/5 font-normal tracking-[-0.07px] text-[#b5bdc9] transition-colors hover:text-white"
+              className="block h-5 text-[14px]/5 font-normal tracking-[-0.07px] text-[#b5bdc9] transition-colors hover:text-white"
             >
               {l.label}
             </a>
