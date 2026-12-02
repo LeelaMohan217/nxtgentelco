@@ -35,6 +35,13 @@
 
 html {
   scroll-behavior: smooth;
+  /* keep the scrollbar's space reserved so locking scroll (menu open) never shifts the layout */
+  scrollbar-gutter: stable;
+}
+
+/* set on <html> while the navbar dropdown is open: the page behind it stays still */
+html.menu-open {
+  overflow: hidden;
 }
 
 body {

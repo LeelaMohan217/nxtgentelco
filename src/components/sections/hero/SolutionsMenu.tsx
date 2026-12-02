@@ -38,6 +38,14 @@ export default function SolutionsMenu() {
     };
   }, [open]);
 
+  // Freeze the page behind the dropdown while it's open.
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    root.classList.add("menu-open");
+    return () => root.classList.remove("menu-open");
+  }, [open]);
+
   return (
     <li
       ref={ref}
