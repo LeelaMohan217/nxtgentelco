@@ -8,10 +8,15 @@ import { BRAND, HERO, NAV_LINKS } from "@/constants/content";
 export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-      <nav className="flex h-[67px] items-center px-5 sm:px-6">
-        <Link href="/" className="flex h-10 w-[108px] shrink-0 items-center gap-2 text-ink">
-          <Logo stretch className="h-[18px] w-[20px] shrink-0" />
-          <span className="font-display text-[15px] font-semibold tracking-[-0.3px]">{BRAND}</span>
+      <nav className="mx-auto flex h-[67px] w-full max-w-frame items-center border-x border-transparent px-gutter">
+        {/* Same lockup as the footer, sized in em so the ratios hold: icon 0.9em tall x 1em wide,
+            0.5em gap, -0.01em tracking. Same 20px size as the footer. */}
+        <Link
+          href="/"
+          className="flex h-10 shrink-0 items-center gap-[0.5em] font-display text-[20px] font-semibold tracking-[-0.01em] text-ink"
+        >
+          <Logo stretch className="h-[0.9em] w-[1em] shrink-0" />
+          <span>{BRAND}</span>
         </Link>
         <ul className="relative ml-12 hidden lg:flex items-center gap-1.5">
           <SolutionsMenu />

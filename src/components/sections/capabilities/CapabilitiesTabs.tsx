@@ -12,7 +12,7 @@ export default function CapabilitiesTabs() {
     <div className="flex flex-col border-t border-line lg:flex-row">
       <div
         role="tablist"
-        className="no-scrollbar flex snap-x gap-2 overflow-x-auto border-b border-line px-gutter py-3 [scrollbar-width:none] lg:block lg:w-[338px] lg:shrink-0 lg:snap-none lg:overflow-visible lg:border-b-0 lg:border-r lg:py-0 lg:pl-[57px] lg:pr-0 lg:pt-[112px]"
+        className="no-scrollbar flex snap-x gap-2 overflow-x-auto border-b border-line px-gutter py-3 [scrollbar-width:none] lg:block lg:w-[338px] lg:shrink-0 lg:snap-none lg:overflow-visible lg:border-b-0 lg:border-r lg:py-0 lg:pr-0 lg:pt-[112px]"
       >
         {CAPABILITIES.items.map((it, i) => (
           <button
@@ -22,7 +22,7 @@ export default function CapabilitiesTabs() {
             onClick={() => setActive(i)}
             className={`relative block h-10 shrink-0 cursor-pointer snap-start whitespace-nowrap rounded-full border px-4 text-left text-[15px]/5 transition-colors lg:h-[37.6px] lg:w-full lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:text-[18px]/[21.6px] ${i === active ? "border-ink bg-white text-ink" : "border-line text-slate hover:text-ink lg:text-[#b5bdc9] lg:hover:text-slate"}`}
           >
-            {i === active && <span className="absolute hidden lg:block -left-[57px] top-0 h-full w-0.5 bg-brand" />}
+            {i === active && <span className="absolute hidden lg:block -left-(--gutter) top-0 h-full w-0.5 bg-brand" />}
             {it.title}
           </button>
         ))}

@@ -7,7 +7,7 @@ export default function CtaBuild() {
   return (
     <div className="relative border-t border-night-line">
       <div className="grid lg:grid-cols-2">
-        <div className="px-gutter py-10 lg:py-14 lg:pr-6 xl:pl-14">
+        <div className="px-gutter py-10 lg:py-14 lg:pr-6">
           <div className="flex min-h-[300px] flex-col justify-center border border-night-line px-5 py-8 sm:px-8 sm:py-10 lg:min-h-[340px]">
             <TwoToneHeading lead={CTA.title} tone="night" />
             <p className="mt-4 max-w-[520px] text-[16px]/[22px] text-slate">{CTA.description}</p>

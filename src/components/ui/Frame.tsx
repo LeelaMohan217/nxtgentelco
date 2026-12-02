@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// The 1352px page frame with 1px vertical rails that runs through every section on attio.com
+// The page frame (now full width, see --container-frame) with 1px vertical rails at its edges
 export default function Frame({
   children,
   tone = "light",

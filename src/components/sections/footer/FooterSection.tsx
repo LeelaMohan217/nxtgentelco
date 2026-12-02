@@ -14,10 +14,11 @@ export default function FooterSection() {
         <FooterBand />
       </Frame>
       <div className="border-t border-night-line">
-        <div className="px-5 pb-8 pt-12 sm:pt-16 xl:px-[25px] xl:pb-[41px] xl:pt-[80px]">
+        <div className="mx-auto w-full max-w-frame border-x border-transparent px-gutter pb-8 pt-12 sm:pt-16 xl:pb-[41px] xl:pt-[80px]">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr] lg:gap-0">
-            <p className="flex h-7 items-center gap-2.5 font-display text-[20px]/7 font-semibold tracking-[-0.2px] text-night-ink">
-              <Logo stretch className="h-[18px] w-[20px] shrink-0" />
+            {/* brand lockup: icon 0.9em x 1em, 0.5em gap (same ratios as the navbar) */}
+            <p className="flex h-7 items-center gap-[0.5em] font-display text-[20px]/7 font-semibold tracking-[-0.01em] text-night-ink">
+              <Logo stretch className="h-[0.9em] w-[1em] shrink-0" />
               {BRAND}
             </p>
             <div className="grid grid-cols-2 gap-y-6 md:grid-cols-4 md:gap-y-0">

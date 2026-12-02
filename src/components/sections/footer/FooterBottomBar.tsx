@@ -19,7 +19,8 @@ export default function FooterBottomBar() {
   const icon = "flex size-10 items-center justify-center md:size-auto";
   return (
     <div className="mt-12 flex flex-col gap-4 md:flex-row md:items-center md:justify-between xl:mt-[121px]">
-      <div className="flex items-center gap-2 px-0.5 md:gap-4">
+      {/* phones: 40px tap targets, pulled left so the 16px icon sits on the gutter */}
+      <div className="-ml-3 flex items-center md:ml-0 md:gap-4">
         <a href="https://www.linkedin.com/in/vinod-kumar-508b8618b" aria-label="LinkedIn" className={`${icon} ${muted}`}>
           <LinkedIn />
         </a>

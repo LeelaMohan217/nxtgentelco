@@ -25,7 +25,8 @@
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --container-frame: 1352px;
+  /* full-width layout: the page frame spans the whole viewport (was a centred 1352px column) */
+  --container-frame: 100%;
 }
 
 /* Inter's optical-size axis at its "Display" end (Attio uses Inter Display for headings) */
@@ -35,12 +36,16 @@
 
 /* ---- Responsive building blocks (fluid between phone and desktop) ---- */
 
-/* Side padding of page content: 20px on phones -> 57px (the desktop content edge) */
+/* Side padding of page content: 20px on phones -> 36px on laptops -> grows past 1440px
+   (~60px at 1920, ~92px at 2560). Navbar, sections and footer all use it so every edge lines up. */
+:root {
+  --gutter: max(clamp(20px, 3.2vw + 10px, 36px), 5vw - 36px);
+}
 @utility px-gutter {
-  padding-inline: clamp(20px, 5.5vw - 8px, 57px);
+  padding-inline: var(--gutter);
 }
 @utility pl-gutter {
-  padding-left: clamp(20px, 5.5vw - 8px, 57px);
+  padding-left: var(--gutter);
 }
 
 /* Heading scale: hero H1 64px, section H2 40px on desktop; shrinks smoothly on small screens */

@@ -48,10 +48,12 @@ export default function MobileNav() {
       {open && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-67px)] overflow-y-auto border-b border-line bg-white px-5 pb-6 pt-3 shadow-[0_16px_32px_rgba(0,0,0,0.08)] sm:px-6"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-67px)] overflow-y-auto border-b border-line bg-white shadow-[0_16px_32px_rgba(0,0,0,0.08)]"
         >
-          <p className="px-3 pb-1 pt-2 text-[12px]/[18px] font-medium text-slate">{SOLUTIONS.label}</p>
-          <ul>
+          {/* rows keep a 12px hover inset; -mx-3 puts their text on the page gutter */}
+          <div className="mx-auto w-full max-w-frame border-x border-transparent px-gutter pb-6 pt-3">
+          <p className="pb-1 pt-2 text-[12px]/[18px] font-medium text-slate">{SOLUTIONS.label}</p>
+          <ul className="-mx-3">
             {SOLUTIONS.items.map((item) => (
               <li key={item.title}>
                 <Link href={item.href} onClick={close} className="block rounded-xl px-3 py-2.5 hover:bg-hover">
@@ -61,7 +63,7 @@ export default function MobileNav() {
               </li>
             ))}
           </ul>
-          <ul className="mt-2 border-t border-line pt-2">
+          <ul className="-mx-3 mt-2 border-t border-line pt-2">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
                 <Link
@@ -76,6 +78,7 @@ export default function MobileNav() {
           </ul>
           <div className="mt-4 flex">
             <Button href={HERO.navCta.href} className="w-full">{HERO.navCta.label}</Button>
+          </div>
           </div>
         </div>
       )}
