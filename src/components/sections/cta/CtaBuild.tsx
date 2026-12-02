@@ -7,17 +7,17 @@ export default function CtaBuild() {
   return (
     <div className="relative border-t border-night-line">
       <div className="grid lg:grid-cols-2">
-        <div className="px-6 py-14 lg:pl-14">
-          <div className="flex min-h-[340px] flex-col justify-center border border-night-line px-8 py-10">
+        <div className="px-gutter py-10 lg:py-14 lg:pr-6 xl:pl-14">
+          <div className="flex min-h-[300px] flex-col justify-center border border-night-line px-5 py-8 sm:px-8 sm:py-10 lg:min-h-[340px]">
             <TwoToneHeading lead={CTA.title} tone="night" />
             <p className="mt-4 max-w-[520px] text-[16px]/[22px] text-slate">{CTA.description}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap *:w-full sm:*:w-auto">
               <Button href={CTA.primary.href} variant="light">{CTA.primary.label}</Button>
               <Button href={CTA.secondary.href} variant="night">{CTA.secondary.label}</Button>
             </div>
           </div>
         </div>
-        <div className="relative min-h-[450px]">
+        <div className="relative hidden min-h-[450px] lg:block">
           <CtaWireframe />
         </div>
       </div>

@@ -13,7 +13,7 @@ export default function SolutionsSection() {
   return (
     <section id="solutions" className="bg-white">
       <Frame>
-        <div className="px-[57px] pb-12 pt-[100px]">
+        <div className="px-gutter pb-8 pt-14 md:pb-12 md:pt-20 xl:pt-[100px]">
           <Pill>{SOLUTIONS_SECTION.eyebrow}</Pill>
           <TwoToneHeading
             className="mt-4 max-w-[760px]"
@@ -26,7 +26,7 @@ export default function SolutionsSection() {
             </Button>
           </div>
         </div>
-        <div className="grid grid-cols-1 border-t border-line md:grid-cols-4">
+        <div className="grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-4">
           {SOLUTIONS.items.map((item) => (
             <SolutionCard key={item.title} {...item} />
           ))}

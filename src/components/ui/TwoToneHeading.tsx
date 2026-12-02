@@ -13,8 +13,8 @@ type Props = {
 
 // lg = section heading 40/44/-0.4 · md = card/panel heading 24/27.6/-0.24 (measured from attio.com)
 const sizes = {
-  lg: "text-[40px]/11 tracking-[-0.4px]",
-  md: "text-[24px]/[27.6px] tracking-[-0.24px]",
+  lg: "text-h2",
+  md: "text-[20px]/6 tracking-[-0.2px] sm:text-[24px]/[27.6px] sm:tracking-[-0.24px]",
 };
 
 export default function TwoToneHeading({

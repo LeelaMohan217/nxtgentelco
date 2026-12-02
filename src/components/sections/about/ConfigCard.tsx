@@ -27,7 +27,7 @@ export default function ConfigCard() {
           {ABOUT.configFile}
         </span>
       </div>
-      <pre className="max-h-[300px] overflow-hidden px-4 py-3 font-mono text-[12px]/[18px] text-slate-2">
+      <pre className="max-h-[300px] overflow-x-auto overflow-y-hidden px-4 py-3 font-mono text-[12px]/[18px] text-slate-2">
         {ABOUT.config.split("\n").map((l, n) => (
           <div key={n} className="whitespace-pre">{highlight(l)}</div>
         ))}

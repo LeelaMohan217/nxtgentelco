@@ -4,14 +4,14 @@ import { BRAND, FOOTER, HERO } from "@/constants/content";
 
 export default function FooterBand() {
   return (
-    <div className="flex h-[417px] flex-col items-center justify-center px-[57px] text-center">
+    <div className="flex min-h-[300px] flex-col items-center justify-center px-gutter py-16 text-center sm:py-20 xl:h-[417px] xl:py-0">
       <TwoToneHeading
         tone="night"
         lead={BRAND}
         rest={FOOTER.tagline}
-        className="max-w-[820px]"
+        className="w-full max-w-[820px]"
       />
-      <div className="mt-8 flex items-center gap-3">
+      <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
         <Button href={HERO.primaryCta.href} variant="night">
           {HERO.primaryCta.label}
         </Button>

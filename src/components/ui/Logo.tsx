@@ -1,9 +1,11 @@
 // NxtGenTelco mark: a rounded block with a wedge cut from the top-left to the bottom-right.
 // Traced from the supplied artwork (scripts/logo-fit.mjs). Colour comes from `currentColor`.
-export default function Logo({ className = "" }: { className?: string }) {
+// `stretch` lets the mark take an explicit width/height (narrower than its natural 260:196 ratio).
+export default function Logo({ className = "", stretch = false }: { className?: string; stretch?: boolean }) {
   return (
     <svg
       viewBox="0 0 260 196"
+      preserveAspectRatio={stretch ? "none" : undefined}
       fill="currentColor"
       aria-hidden
       className={className}

@@ -9,7 +9,7 @@ export default function StatsGrid() {
           {STATS.map((s, i) => (
             <div
               key={s.label}
-              className={`flex h-[120px] flex-col items-center justify-center ${i > 0 ? "lg:border-l lg:border-line" : ""}`}
+              className={`flex h-[120px] flex-col items-center justify-center ${i % 2 === 1 ? "border-l border-line" : ""} ${i > 1 ? "border-t border-line lg:border-t-0" : ""} ${i > 0 ? "lg:border-l lg:border-line" : ""}`}
             >
               <p className="font-display text-[32px]/10 font-semibold tracking-[-0.64px] text-ink">{s.value}</p>
               <p className="text-[14px]/5 text-slate">{s.label}</p>

@@ -11,7 +11,7 @@ export default function CtaSection() {
       <Frame tone="night" className="bg-night/60">
         <CtaConnect />
         <CtaBuild />
-        <div className="h-[120px] border-t border-night-line" />
+        <div className="h-16 border-t sm:h-[88px] xl:h-[120px] border-night-line" />
       </Frame>
     </section>
   );

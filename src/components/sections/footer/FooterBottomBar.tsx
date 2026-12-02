@@ -16,25 +16,28 @@ function LinkedIn({ size = 16 }: { size?: number }) {
 export default function FooterBottomBar() {
   const mail = FOOTER.columns.flatMap((c) => c.links).find((l) => l.href.startsWith("mailto:"));
   const muted = "text-slate-2 transition-colors hover:text-night-ink";
+  const icon = "flex size-10 items-center justify-center md:size-auto";
   return (
-    <div className="mt-[121px] flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-      <div className="flex items-center gap-4 px-0.5">
-        <a href="https://www.linkedin.com/in/vinod-kumar-508b8618b" aria-label="LinkedIn" className={muted}>
+    <div className="mt-12 flex flex-col gap-4 md:flex-row md:items-center md:justify-between xl:mt-[121px]">
+      <div className="flex items-center gap-2 px-0.5 md:gap-4">
+        <a href="https://www.linkedin.com/in/vinod-kumar-508b8618b" aria-label="LinkedIn" className={`${icon} ${muted}`}>
           <LinkedIn />
         </a>
         {mail ? (
-          <a href={mail.href} aria-label="Email" className={muted}>
+          <a href={mail.href} aria-label="Email" className={`${icon} ${muted}`}>
             <Mail size={16} />
           </a>
         ) : null}
       </div>
-      <div className="flex flex-wrap items-center text-[12px]/[18px] font-normal text-slate-2">
-        <p className="mr-2">{FOOTER.copyright}</p>
+      <div className="flex flex-wrap items-center md:justify-end text-[12px]/[18px] font-normal text-slate-2">
+        <p className="mr-2 w-full md:w-auto">{FOOTER.copyright}</p>
+        <div className="-ml-3 flex flex-wrap md:ml-0">
         {FOOTER.legal.map((l) => (
-          <a key={l.label} href={l.href} className={`px-3 py-1 ${muted}`}>
+          <a key={l.label} href={l.href} className={`px-3 py-2.5 md:py-1 ${muted}`}>
             {l.label}
           </a>
         ))}
+        </div>
       </div>
     </div>
   );

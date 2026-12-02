@@ -14,13 +14,13 @@ export default function FooterSection() {
         <FooterBand />
       </Frame>
       <div className="border-t border-night-line">
-        <div className="px-[25px] pb-[41px] pt-[80px]">
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-[1fr_2fr] md:gap-0">
+        <div className="px-5 pb-8 pt-12 sm:pt-16 xl:px-[25px] xl:pb-[41px] xl:pt-[80px]">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr] lg:gap-0">
             <p className="flex h-7 items-center gap-2.5 font-display text-[20px]/7 font-semibold tracking-[-0.2px] text-night-ink">
-              <Logo className="h-[22px] w-auto" />
+              <Logo stretch className="h-[18px] w-[20px] shrink-0" />
               {BRAND}
             </p>
-            <div className="grid grid-cols-2 gap-y-10 md:grid-cols-4 md:gap-y-0">
+            <div className="grid grid-cols-2 gap-y-6 md:grid-cols-4 md:gap-y-0">
               {FOOTER.columns.map((c) => (
                 <FooterColumn key={c.title} title={c.title} links={c.links} />
               ))}

@@ -5,21 +5,21 @@ import { HERO } from "@/constants/content";
 
 export default function HeroIntro() {
   return (
-    <div className="flex flex-col items-center px-6 text-center">
+    <div className="flex flex-col items-center px-5 text-center sm:px-6">
       <Link
         href="/products"
-        className="inline-flex h-[30px] items-center gap-1.5 rounded-[13px] border border-[#edeff3] bg-white px-3 text-[13px]/4 text-ink"
+        className="inline-flex min-h-[30px] items-center justify-center gap-1.5 rounded-[13px] border border-[#edeff3] bg-white px-3 py-1 text-[13px]/4 text-ink"
       >
         Next-Gen Telecom Simulation
         <ChevronRight size={12} />
       </Link>
-      <h1 className="mt-[36px] max-w-[900px] font-display text-[64px]/[60.8px] font-semibold tracking-[-1.28px] text-ink">
+      <h1 className="mt-6 max-w-[900px] font-display text-display font-semibold sm:mt-[36px] text-ink">
         {HERO.title}
       </h1>
-      <p className="mt-7 max-w-[720px] text-[16px]/[22px] font-normal tracking-[-0.16px] text-slate">
+      <p className="mt-5 max-w-[720px] sm:mt-7 text-[16px]/[22px] tracking-[-0.16px] text-slate">
         {HERO.description}
       </p>
-      <div className="mt-6 flex items-center gap-2">
+      <div className="mt-6 flex w-full max-w-[320px] flex-col items-stretch gap-2 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
         <Button href={HERO.primaryCta.href} variant="outline">{HERO.primaryCta.label}</Button>
         <Button href={HERO.navCta.href}>{HERO.navCta.label}</Button>
       </div>

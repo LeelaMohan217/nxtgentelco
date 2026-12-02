@@ -33,7 +33,30 @@
   font-variation-settings: "opsz" 32;
 }
 
+/* ---- Responsive building blocks (fluid between phone and desktop) ---- */
+
+/* Side padding of page content: 20px on phones -> 57px (the desktop content edge) */
+@utility px-gutter {
+  padding-inline: clamp(20px, 5.5vw - 8px, 57px);
+}
+@utility pl-gutter {
+  padding-left: clamp(20px, 5.5vw - 8px, 57px);
+}
+
+/* Heading scale: hero H1 64px, section H2 40px on desktop; shrinks smoothly on small screens */
+@utility text-display {
+  font-size: clamp(36px, 5.2vw + 12px, 64px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+@utility text-h2 {
+  font-size: clamp(28px, 2.4vw + 14px, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
 html {
+  -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   /* keep the scrollbar's space reserved so locking scroll (menu open) never shifts the layout */
   scrollbar-gutter: stable;

@@ -11,7 +11,7 @@ const IFACES = ["N1", "N2", "N3", "N4"];
 
 export default function WindowSidebar() {
   return (
-    <aside className="w-[246px] shrink-0 px-2 pt-2 text-[13px]/4 text-ink">
+    <aside className="hidden w-[246px] shrink-0 lg:block px-2 pt-2 text-[13px]/4 text-ink">
       <div className="flex h-[34px] items-center justify-between px-2">
         <span className="flex items-center gap-2 text-[14px] font-semibold">
           <span className="flex size-[22px] items-center justify-center rounded-md bg-ink text-white"><Radio size={12} /></span>
