@@ -1,5 +1,18 @@
-// All copy comes from https://nxtgentelco.com (captured via scripts/capture-content.mjs).
+// Copy started from https://nxtgentelco.com (scripts/capture-content.mjs) and was then edited
+// for clarity. Conventions, so new copy stays consistent:
+//   - Sentence case for headings, buttons and labels. Product names keep their capitals.
+//   - US spelling (behavior, signaling), matching the original site copy.
+//   - Two-tone headings: a short dark `lead` ending in a full stop, then a grey `rest`.
+//   - One label per action: "Book a demo" goes to /contact, "View all products" to /products.
+//   - Only claims the site already makes (stats, capabilities, about). No invented customers.
 export const BRAND = "NxtGenTelco";
+
+// Shared action labels, so the same destination is always called the same thing.
+export const ACTIONS = {
+  demo: { label: "Book a demo", href: "/contact" },
+  products: { label: "View all products", href: "/products" },
+  talk: { label: "Talk to an engineer", href: "/contact" },
+};
 
 // Nav order: Solutions (dropdown, see SOLUTIONS) · Products · Pricing · About · Contact.
 // "Home" is the logo link.
@@ -11,29 +24,35 @@ export const NAV_LINKS = [
 ];
 
 export const HERO = {
-  title: "Next-Gen Telecom Simulation for a Smarter Connected World",
+  // chip above the headline: names the four products instead of repeating the headline
+  eyebrow: { label: "5G Core · PFCP · SBI · Multi-UE", href: "/products" },
+  // Headline = category + both differentiators, in the founder's own words from the About page
+  // ("simulation tools that actually behave like real networks — without the enterprise price tag").
+  // Description = what you simulate, proof, and how it deploys; every claim is from the Products page.
+  // Previous versions: "Next-Gen Telecom Simulation for a Smarter Connected World" (original),
+  // "4G/5G core simulators that behave like the real network".
+  title: "Realistic 5G core testing, without the enterprise price tag",
   description:
-    "Custom-built 4G/5G simulators and emulators engineered for accuracy, scalability, and real-world behavior. Experience telecom testing without the enterprise-level complexity or cost.",
-  primaryCta: { label: "Explore Our Tools", href: "/products" },
-  secondaryCta: { label: "Request Custom Demo", href: "/contact" },
-  navCta: { label: "Request Demo", href: "/contact" },
+    "Simulate UEs, gNBs and core network functions with production-accurate timing, from 10,000+ UEs to 40Gbps of GTP-U traffic. Container-native tools that deploy in minutes and plug straight into your CI/CD pipeline.",
+  primaryCta: { label: "Explore the tools", href: "/products" },
+  navCta: ACTIONS.demo,
 };
 
 export const STATS = [
-  { value: "10K+", label: "Virtual UEs Supported" },
-  { value: "99.9%", label: "Protocol Accuracy" },
-  { value: "40Gbps", label: "Data Throughput" },
-  { value: "24/7", label: "Engineering Support" },
+  { value: "10K+", label: "Virtual UEs supported" },
+  { value: "99.9%", label: "Protocol accuracy" },
+  { value: "40Gbps", label: "Data-plane throughput" },
+  { value: "24/7", label: "Engineering support" },
 ];
 
 export const ABOUT = {
   eyebrow: "WHO WE ARE",
-  title: "Precision-Engineered Solutions from Telecom Experts",
+  title: "Precision tools, built by telecom engineers.",
   paragraphs: [
     "NxtGenTelco was founded on a singular vision: to democratize advanced telecom testing. We believe that cutting-edge simulation technology shouldn't be locked behind prohibitive costs or bureaucratic enterprise agreements.",
     "Our team brings deep domain expertise across 4G/5G core networks, having spent years working with control-plane signaling, data-plane acceleration, and protocol stack implementations. This hands-on experience translates directly into tools that behave exactly like real network elements.",
   ],
-  cta: { label: "Discover Our Story", href: "/about" },
+  cta: { label: "Read our story", href: "/about" },
   configFile: "nxtgentelco_core.config",
   config: `{
   "simulation": {
@@ -53,9 +72,9 @@ export const ABOUT = {
 
 export const CAPABILITIES = {
   eyebrow: "CAPABILITIES",
-  title: "Purpose-Built Tools for Modern Telecom Testing",
+  title: "Purpose-built tools for modern telecom testing.",
   description:
-    "Every component engineered from the ground up to deliver authentic network behavior and uncompromising performance.",
+    "Every component engineered from the ground up for authentic network behavior and uncompromising performance.",
   items: [
     {
       title: "5G Core Simulation Suite",
@@ -103,17 +122,23 @@ export const SOLUTIONS = {
   aside: {
     heading: "Get started",
     links: [
-      { label: "View Full Product Suite", href: "/products" },
-      { label: "Request Custom Demo", href: "/contact" },
+      ACTIONS.products,
+      ACTIONS.demo,
     ],
   },
 };
 
-// Light "solutions" section below the dark protocol-stack block. Heading copy is PLACEHOLDER (edit freely).
+// Light "solutions" section below the dark protocol-stack block.
 export const SOLUTIONS_SECTION = {
   eyebrow: "Solutions",
-  lead: "Our solutions.",
-  rest: "Pick the tool that fits your network.",
+  lead: "Four tools, one testing stack.",
+  rest: "Start with the part of the network you need to test, and add the rest as you grow.",
+};
+
+// Dark "protocol stack" block (CtaConnect)
+export const PROTOCOL_STACK = {
+  eyebrow: "Protocol stack",
+  cta: { label: "Explore the stack", href: "/products" },
 };
 
 // ---------------------------------------------------------------------------
@@ -122,7 +147,7 @@ export const SOLUTIONS_SECTION = {
 // Edit freely.
 // ---------------------------------------------------------------------------
 
-// "Built for" strip under the stats. Audience types, not customer names: swap in a
+// "Built for" strip after About. Audience types, not customer names: swap in a
 // real logo strip once there are customers who've agreed to be listed.
 export const AUDIENCE = {
   // label cell, two-tone: dark lead + grey rest
@@ -153,7 +178,7 @@ export const HOW_IT_WORKS = {
       icon: "activity",
       title: "Run it at real scale",
       description:
-        "Spawn thousands of virtual UEs with realistic signalling flows and push data-plane traffic at wire speed.",
+        "Spawn thousands of virtual UEs with realistic signaling flows and push data-plane traffic at wire speed.",
       detail: "10K+ UEs · 40Gbps",
     },
     {
@@ -185,11 +210,11 @@ export const FAQ = {
   eyebrow: "FAQ",
   lead: "Questions, answered.",
   rest: "Can't find what you need? Talk to the engineers who build it.",
-  cta: { label: "Contact us", href: "/contact" },
+  cta: ACTIONS.talk,
   items: [
     {
       q: "What does NxtGenTelco build?",
-      a: "Custom-built 4G/5G simulators and emulators engineered for accuracy, scalability and real-world behaviour, so you can test networks without enterprise-level complexity or cost.",
+      a: "Custom-built 4G/5G simulators and emulators engineered for accuracy, scalability and real-world behavior, so you can test networks without enterprise-level complexity or cost.",
     },
     {
       q: "Which networks and interfaces do you cover?",
@@ -197,7 +222,7 @@ export const FAQ = {
     },
     {
       q: "How far does it scale?",
-      a: "Over 10,000 virtual UEs with configurable behaviours, and DPDK-accelerated data-plane traffic at up to 40 Gbps.",
+      a: "Over 10,000 virtual UEs with configurable behaviors, and DPDK-accelerated data-plane traffic at up to 40 Gbps.",
     },
     {
       q: "Can you build tools for our specific network?",
@@ -209,17 +234,17 @@ export const FAQ = {
     },
     {
       q: "What support do you offer?",
-      a: "24/7 engineering support from a team with years of hands-on experience in 4G/5G core signalling, data-plane acceleration and protocol stacks.",
+      a: "24/7 engineering support from a team with years of hands-on experience in 4G/5G core signaling, data-plane acceleration and protocol stacks.",
     },
   ],
 };
 
 export const CTA = {
-  title: "Let's Build Your Testing Environment",
+  title: "Let's build your testing environment.",
   description:
     "Whether you need a turnkey simulation suite or custom-engineered tools tailored to your specific network architecture, we're ready to collaborate.",
-  primary: { label: "Start the Conversation", href: "/contact" },
-  secondary: { label: "View Full Product Suite", href: "/products" },
+  primary: ACTIONS.talk,
+  secondary: ACTIONS.products,
 };
 
 export const FOOTER = {
@@ -230,7 +255,7 @@ export const FOOTER = {
       title: "Navigate",
       links: [
         { label: "Home", href: "/" },
-        { label: "About Us", href: "/about" },
+        { label: "About", href: "/about" },
         { label: "Products", href: "/products" },
         { label: "Contact", href: "/contact" },
       ],
