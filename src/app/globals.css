@@ -133,7 +133,7 @@ body {
 }
 
 /* One visible focus style for keyboard users, everywhere (mouse clicks don't show it). */
-:where(a, button, [role="tab"], [tabindex]):focus-visible {
+:where(a, button, summary, [role="tab"], [tabindex]):focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }

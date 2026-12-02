@@ -1,0 +1,43 @@
+import { Plus } from "lucide-react";
+import Button from "@/components/ui/Button";
+import Frame from "@/components/ui/Frame";
+import Pill from "@/components/ui/Pill";
+import TwoToneHeading from "@/components/ui/TwoToneHeading";
+import { FAQ } from "@/constants/content";
+
+// Heading on the left (sticky on desktop), questions on the right. Native <details>:
+// keyboard and screen-reader friendly, works without JavaScript.
+export default function FaqSection() {
+  return (
+    <section id="faq" className="bg-gray">
+      <Frame>
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="px-gutter pb-section-gap pt-section lg:pb-section">
+            <div className="lg:sticky lg:top-[calc(68px+var(--section-gap))]">
+              <Pill>{FAQ.eyebrow}</Pill>
+              <TwoToneHeading className="mt-4 max-w-[480px]" lead={FAQ.lead} rest={FAQ.rest} />
+              <Button href={FAQ.cta.href} variant="outline" className="mt-6">
+                {FAQ.cta.label}
+              </Button>
+            </div>
+          </div>
+          <div className="border-t border-line px-gutter pb-section lg:border-l lg:border-t-0 lg:pt-section">
+            {FAQ.items.map((item) => (
+              <details key={item.q} className="group border-b border-line lg:first:border-t">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-title text-ink [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <Plus
+                    size={18}
+                    aria-hidden
+                    className="shrink-0 text-slate transition-transform duration-200 group-open:rotate-45"
+                  />
+                </summary>
+                <p className="max-w-[640px] pb-5 pr-8 text-body text-slate">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </Frame>
+    </section>
+  );
+}

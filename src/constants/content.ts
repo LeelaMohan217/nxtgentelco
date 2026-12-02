@@ -116,6 +116,102 @@ export const SOLUTIONS_SECTION = {
   rest: "Pick the tool that fits your network.",
 };
 
+// ---------------------------------------------------------------------------
+// Sections added for the SaaS homepage layout. Copy is built only from claims
+// already made elsewhere on the site (hero, stats, about, capabilities, CTA).
+// Edit freely.
+// ---------------------------------------------------------------------------
+
+// "Built for" strip under the stats. Audience types, not customer names: swap in a
+// real logo strip once there are customers who've agreed to be listed.
+export const AUDIENCE = {
+  label: "Built for teams that build and test mobile networks",
+  items: [
+    { icon: "radio-tower", label: "Mobile network operators" },
+    { icon: "server", label: "Network equipment vendors" },
+    { icon: "code", label: "Core & RAN software teams" },
+    { icon: "flask", label: "Test & QA labs" },
+    { icon: "graduation-cap", label: "Universities & research" },
+  ],
+} as const;
+
+export const HOW_IT_WORKS = {
+  eyebrow: "How it works",
+  lead: "From config to results in three steps.",
+  rest: "Describe the network, run it at real scale, and wire the results into your pipeline.",
+  steps: [
+    {
+      icon: "file-code",
+      title: "Describe your network",
+      description:
+        "Pick the core, the interfaces (N1–N4) and the protocol stack (NAS, NGAP, PFCP, GTP-U) in a single config file.",
+      detail: '"core": "5G-SA"',
+    },
+    {
+      icon: "activity",
+      title: "Run it at real scale",
+      description:
+        "Spawn thousands of virtual UEs with realistic signalling flows and push data-plane traffic at wire speed.",
+      detail: "10K+ UEs · 40 Gbps",
+    },
+    {
+      icon: "git-branch",
+      title: "Wire it into your pipeline",
+      description:
+        "Deploy on Kubernetes with Helm charts and run your test suites from CI/CD, on every change.",
+      detail: "Kubernetes · Helm · CI/CD",
+    },
+  ],
+} as const;
+
+// Customer quotes. Leave empty until there are real, approved quotes: the section
+// is hidden while this list is empty. Example entry:
+// { quote: "…", name: "Full Name", role: "Head of Core Testing", company: "Company" }
+export const TESTIMONIALS: {
+  eyebrow: string;
+  lead: string;
+  rest: string;
+  items: { quote: string; name: string; role: string; company: string }[];
+} = {
+  eyebrow: "Customers",
+  lead: "Trusted by network teams.",
+  rest: "What engineers say after testing with NxtGenTelco.",
+  items: [],
+};
+
+export const FAQ = {
+  eyebrow: "FAQ",
+  lead: "Questions, answered.",
+  rest: "Can't find what you need? Talk to the engineers who build it.",
+  cta: { label: "Contact us", href: "/contact" },
+  items: [
+    {
+      q: "What does NxtGenTelco build?",
+      a: "Custom-built 4G/5G simulators and emulators engineered for accuracy, scalability and real-world behaviour, so you can test networks without enterprise-level complexity or cost.",
+    },
+    {
+      q: "Which networks and interfaces do you cover?",
+      a: "4G and 5G networks, including a full 5G standalone core: N1–N4 interfaces, the NAS, NGAP and PFCP control plane, GTP-U on the user plane, and service-based interfaces across NRF, AMF, SMF and more.",
+    },
+    {
+      q: "How far does it scale?",
+      a: "Over 10,000 virtual UEs with configurable behaviours, and DPDK-accelerated data-plane traffic at up to 40 Gbps.",
+    },
+    {
+      q: "Can you build tools for our specific network?",
+      a: "Yes. Alongside the turnkey suite, we custom-engineer tools around your network architecture and test plan.",
+    },
+    {
+      q: "How is it deployed?",
+      a: "It's container-native: deploy on Kubernetes with Helm charts and plug it into your CI/CD pipeline out of the box.",
+    },
+    {
+      q: "What support do you offer?",
+      a: "24/7 engineering support from a team with years of hands-on experience in 4G/5G core signalling, data-plane acceleration and protocol stacks.",
+    },
+  ],
+};
+
 export const CTA = {
   title: "Let's Build Your Testing Environment",
   description:

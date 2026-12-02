@@ -1,23 +1,12 @@
 import { SECTIONS } from "@/components/sections";
 
+// Renders every section in registry order (see components/sections/index.ts).
 export default function Home() {
-  const {
-    hero: Hero,
-    about: About,
-    capabilities: Capabilities,
-    cta: Cta,
-    solutions: Solutions,
-    footer: Footer,
-  } = SECTIONS;
-
   return (
     <main>
-      <Hero />
-      <About />
-      <Capabilities />
-      <Cta />
-      <Solutions />
-      <Footer />
+      {Object.entries(SECTIONS).map(([key, Section]) => (
+        <Section key={key} />
+      ))}
     </main>
   );
 }
