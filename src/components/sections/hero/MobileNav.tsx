@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { HERO, NAV_LINKS, SOLUTIONS } from "@/constants/content";
+import { useIsCurrent } from "./NavChrome";
 
 // Navbar height incl. its 1px bottom border: the panel starts right below it.
 const BAR = 68;
@@ -27,6 +28,7 @@ export default function MobileNav() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const solutionsId = useId();
+  const isCurrent = useIsCurrent();
 
   const close = () => {
     setOpen(false);
@@ -115,8 +117,15 @@ export default function MobileNav() {
           </li>
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} onClick={close} className={row}>
+              <Link
+                href={l.href}
+                onClick={close}
+                aria-current={isCurrent(l.href) ? "page" : undefined}
+                className={row}
+              >
                 {l.label}
+                {/* current page: a small brand dot at the end of the row */}
+                {isCurrent(l.href) ? <span aria-hidden className="size-1.5 rounded-full bg-brand" /> : null}
               </Link>
             </li>
           ))}

@@ -7,12 +7,9 @@
 //   - Only claims the site already makes (stats, capabilities, about). No invented customers.
 export const BRAND = "NxtGenTelco";
 
-// Shared action labels, so the same destination is always called the same thing.
-export const ACTIONS = {
-  demo: { label: "Book a demo", href: "/contact" },
-  products: { label: "View all products", href: "/products" },
-  talk: { label: "Talk to an engineer", href: "/contact" },
-};
+import { ACTIONS } from "./actions";
+import { productHref } from "./pages";
+export { ACTIONS };
 
 // Nav order: Solutions (dropdown, see SOLUTIONS) · Products · Pricing · About · Contact.
 // "Home" is the logo link.
@@ -40,7 +37,7 @@ export const HERO = {
 
 export const STATS = [
   { value: "10K+", label: "Virtual UEs supported" },
-  { value: "99.9%", label: "Protocol accuracy" },
+  { value: "99.99%", label: "Protocol accuracy" },
   { value: "40Gbps", label: "Data-plane throughput" },
   { value: "24/7", label: "Engineering support" },
 ];
@@ -114,10 +111,10 @@ export const SOLUTIONS = {
   label: "Solutions",
   heading: "Solutions",
   items: [
-    { title: "5G Core Simulator", tag: "5G-SA", description: "Full 5G core emulation", href: "/products" },
-    { title: "PFCP Emulator", tag: "PFCP", description: "Test PFCP sessions", href: "/products" },
-    { title: "SBI Orchestrator", tag: "SBI", description: "Orchestrate SBI traffic", href: "/products" },
-    { title: "Multi-UE Generator", tag: "UE", description: "Simulate virtual UEs", href: "/products" },
+    { title: "5G Core Simulator", tag: "5G-SA", description: "Full 5G core emulation", href: productHref("5g-core") },
+    { title: "PFCP Emulator", tag: "PFCP", description: "Test PFCP sessions", href: productHref("pfcp") },
+    { title: "SBI Orchestrator", tag: "SBI", description: "Orchestrate SBI traffic", href: productHref("sbi") },
+    { title: "Multi-UE Generator", tag: "UE", description: "Simulate virtual UEs", href: productHref("multi-ue") },
   ],
   aside: {
     heading: "Get started",
@@ -257,16 +254,17 @@ export const FOOTER = {
         { label: "Home", href: "/" },
         { label: "About", href: "/about" },
         { label: "Products", href: "/products" },
+        { label: "Pricing", href: "/pricing" },
         { label: "Contact", href: "/contact" },
       ],
     },
     {
       title: "Solutions",
       links: [
-        { label: "5G Core Simulator", href: "/products" },
-        { label: "PFCP Emulator", href: "/products" },
-        { label: "SBI Orchestrator", href: "/products" },
-        { label: "Multi-UE Generator", href: "/products" },
+        { label: "5G Core Simulator", href: productHref("5g-core") },
+        { label: "PFCP Emulator", href: productHref("pfcp") },
+        { label: "SBI Orchestrator", href: productHref("sbi") },
+        { label: "Multi-UE Generator", href: productHref("multi-ue") },
       ],
     },
     {

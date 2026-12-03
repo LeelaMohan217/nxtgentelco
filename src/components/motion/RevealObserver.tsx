@@ -4,12 +4,16 @@ import { useLayoutEffect } from "react";
 
 /**
  * One observer for the whole site: every element marked `data-reveal` (see reveal.ts) fades up
- * the first time it scrolls into view. Mounted once in the root layout.
+ * the first time it scrolls into view. Mounted as the last child of each page (home page and
+ * PageShell), so it starts only after that page's content has hydrated.
  *
  * - Nothing is hidden until this runs, so the page is complete without JavaScript.
  * - Elements already on screen when it starts are shown straight away (no blink on load).
  * - New elements (client-side navigation) are picked up by a MutationObserver.
  * - Skipped entirely for prefers-reduced-motion.
+ * - State lives in data attributes (data-reveal-ready on <html>, data-revealed on elements), not
+ *   in className: React owns className, so editing it would trip hydration checks and be wiped
+ *   on the next re-render.
  */
 export default function RevealObserver() {
   useLayoutEffect(() => {
@@ -20,7 +24,7 @@ export default function RevealObserver() {
       (entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
-          e.target.classList.add("is-revealed", "reveal-animate");
+          e.target.setAttribute("data-revealed", "animate");
           io.unobserve(e.target);
         }
       },
@@ -32,10 +36,10 @@ export default function RevealObserver() {
     const track = (el: Element) => {
       if (seen.has(el)) return;
       seen.add(el);
-      if (!root.classList.contains("reveal-ready")) {
+      if (!root.hasAttribute("data-reveal-ready")) {
         const r = el.getBoundingClientRect();
         if (r.top < window.innerHeight && r.bottom > 0) {
-          el.classList.add("is-revealed"); // on screen at load: show, don't animate
+          el.setAttribute("data-revealed", ""); // on screen at load: show, don't animate
           return;
         }
       }
@@ -44,7 +48,7 @@ export default function RevealObserver() {
     const scan = (node: ParentNode) => node.querySelectorAll("[data-reveal]").forEach(track);
 
     scan(document);
-    root.classList.add("reveal-ready");
+    root.setAttribute("data-reveal-ready", "");
 
     const mo = new MutationObserver((mutations) => {
       for (const m of mutations) {
@@ -60,7 +64,7 @@ export default function RevealObserver() {
     return () => {
       io.disconnect();
       mo.disconnect();
-      root.classList.remove("reveal-ready");
+      root.removeAttribute("data-reveal-ready");
     };
   }, []);
 

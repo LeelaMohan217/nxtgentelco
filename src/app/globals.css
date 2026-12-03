@@ -170,13 +170,13 @@ body {
 }
 
 /* Scroll reveal. Elements marked data-reveal fade up 8px the first time they enter the
-   viewport. Hidden only once RevealObserver has added .reveal-ready to <html>, so the page
+   viewport. Hidden only once RevealObserver has set data-reveal-ready on <html>, so the page
    is fully visible without JavaScript; stagger with --reveal-delay (see components/motion/reveal.ts).
    It's an animation, not a transition, so it never overrides an element's own hover transitions. */
-html.reveal-ready [data-reveal]:not(.is-revealed) {
+html[data-reveal-ready] [data-reveal]:not([data-revealed]) {
   opacity: 0;
 }
-html.reveal-ready [data-reveal].reveal-animate {
+html[data-reveal-ready] [data-reveal][data-revealed="animate"] {
   animation: var(--animate-rise);
   animation-delay: var(--reveal-delay, 0ms);
 }
